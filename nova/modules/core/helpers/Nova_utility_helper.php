@@ -97,7 +97,12 @@ if (! function_exists('whos_online')) {
                 $array[$value] = $ci->char->get_character_name($char, false, false, true);
             }
 
-            $string = implode(', ', $array);
+            if (count($online) == 1) {
+                $string = implode('', $array);
+            }
+            else {
+                $string = implode(', ', $array);
+            }
 
             return $string;
         }
